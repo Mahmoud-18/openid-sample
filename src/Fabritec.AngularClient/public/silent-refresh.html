@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Silent refresh</title>
+</head>
+<body>
+  <script>
+    window.onload = function () {
+      parent.postMessage(location.href, location.origin);
+    };
+  </script>
+</body>
+</html>

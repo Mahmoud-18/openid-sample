@@ -1,0 +1,20 @@
+<header class="topbar">
+  <a class="brand" routerLink="/">Fabritec Angular Client</a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    <a routerLink="/api-test" routerLinkActive="active">API test</a>
+  </nav>
+  <div class="actions">
+    @if (isAuthenticated$ | async) {
+      <button type="button" class="secondary" (click)="logout()">Logout</button>
+    } @else {
+      <button type="button" (click)="login()">Login</button>
+    }
+  </div>
+</header>
+
+<main>
+  <router-outlet />
+</main>

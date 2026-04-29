@@ -1,0 +1,22 @@
+@model Fabritec.AuthServer.Models.LoggedOutViewModel
+@{
+    ViewData["Title"] = "Signing out";
+}
+
+<h1>Signing out</h1>
+<p>Clearing participating Fabritec trial client sessions...</p>
+
+@foreach (var uri in Model.FrontChannelLogoutUris)
+{
+    <iframe src="@uri" title="Client logout" style="display:none;width:0;height:0;border:0"></iframe>
+}
+
+<p>
+    <a href="@Model.FinalRedirectUri">Continue</a>
+</p>
+
+<script>
+    window.setTimeout(function () {
+        window.location.replace('@Html.Raw(Model.FinalRedirectUri)');
+    }, 1200);
+</script>

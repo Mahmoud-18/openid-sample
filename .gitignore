@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+.dotnet_home/
+.appdata/
+.nuget_packages/
+.npm_cache/
+.run-*.log
+.verify-build/
+src/**/App_Data/DataProtectionKeys/
+src/Fabritec.AngularClient/node_modules/
+src/Fabritec.AngularClient/dist/

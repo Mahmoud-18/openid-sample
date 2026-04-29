@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fabritec logout</title>
+</head>
+<body>
+  <script>
+    (function () {
+      sessionStorage.clear();
+      localStorage.clear();
+
+      var params = new URLSearchParams(window.location.search);
+      var returnUrl = params.get('returnUrl') || 'http://localhost:4200/';
+      var allowed = [
+        'http://localhost:4200/',
+        'https://localhost:7001/',
+        'https://localhost:7000/'
+      ];
+
+      if (!allowed.some(function (prefix) { return returnUrl.startsWith(prefix); })) {
+        returnUrl = 'http://localhost:4200/';
+      }
+
+      window.location.replace(returnUrl);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Logout";
+}
+
+<h1>Logout</h1>
+<p>This clears the Auth Server Identity cookie. Client apps can also start federated logout through <code>/connect/logout</code>.</p>
+
+<form asp-action="LogoutConfirmed" method="post">
+    <button type="submit" class="btn btn-danger">Logout from Auth Server</button>
+    <a class="btn btn-secondary" asp-controller="Home" asp-action="Index">Cancel</a>
+</form>

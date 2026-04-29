@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 32px;
+  border-bottom: 1px solid #d9e2ef;
+  background: #ffffff;
+}
+
+.brand {
+  color: #0f766e;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+a {
+  color: #334155;
+  text-decoration: none;
+}
+
+a.active {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: #0f766e;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 16px;
+}
+
+button.secondary {
+  background: #334155;
+}
+
+main {
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 32px;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  main {
+    padding: 20px;
+  }
+}

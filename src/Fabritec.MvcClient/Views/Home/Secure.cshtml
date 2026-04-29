@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Secure";
+}
+
+<h1>Secure MVC page</h1>
+<p class="lead">You reached this page through the Fabritec Auth Server.</p>
+<dl>
+    <dt>Name</dt>
+    <dd>@User.Identity?.Name</dd>
+    <dt>Authentication type</dt>
+    <dd>@User.Identity?.AuthenticationType</dd>
+</dl>
+<a class="btn btn-primary" asp-action="Claims">Inspect claims and tokens</a>

@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Fabritec Auth Server";
+}
+
+<section class="py-4">
+    <h1>Fabritec Auth Server</h1>
+    <p class="lead">Central ASP.NET Core Identity + OpenIddict provider for the SSO proof of concept.</p>
+
+    <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Login</a>
+        <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Register">Register</a>
+        <a class="btn btn-outline-secondary" href="/.well-known/openid-configuration">Discovery document</a>
+    </div>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="alert alert-success mt-4">
+            Signed in as <strong>@User.Identity.Name</strong>.
+        </div>
+    }
+</section>
